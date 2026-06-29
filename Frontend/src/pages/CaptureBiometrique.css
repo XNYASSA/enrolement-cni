@@ -1,0 +1,49 @@
+.bio { min-height: 100vh; background: #f3f4f6; }
+.bio-entete {
+  background: linear-gradient(135deg, #064e2b, #0a7d43);
+  color: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+.bio-retour {
+  background: rgba(255,255,255,0.15); color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.bio-retour:hover { background: rgba(255,255,255,0.25); }
+.bio-contenu { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+.bio-contenu h1 { color: #064e2b; font-size: 26px; margin-bottom: 6px; }
+.bio-soustitre { color: #6b7280; margin-bottom: 24px; }
+.bio-zone {
+  background: #000; border-radius: 14px; overflow: hidden;
+  display: flex; justify-content: center; margin-bottom: 18px;
+}
+.bio-video { width: 100%; max-width: 520px; display: block; }
+.bio-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.bio-bouton {
+  background: #0a7d43; color: #fff; border: none;
+  padding: 12px 22px; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.bio-bouton:hover { background: #086636; }
+.bio-bouton:disabled { opacity: 0.6; cursor: not-allowed; }
+.bio-apercus { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.bio-apercu { flex: 1; min-width: 220px; }
+.bio-apercu h3 { font-size: 14px; color: #374151; margin-bottom: 8px; }
+.bio-apercu img, .bio-apercu video {
+  width: 100%; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.bio-envoyer {
+  background: #ffd23f; color: #063b21; border: none;
+  padding: 14px 28px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.bio-envoyer:hover { transform: translateY(-1px); }
+.bio-envoyer:disabled { opacity: 0.6; cursor: not-allowed; }
+.alerte { padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; }
+.alerte.succes { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alerte.erreur { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.bio-vivacite {
+  background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+  padding: 12px 16px; border-radius: 10px; margin-bottom: 16px;
+  text-align: center; font-weight: 600;
+}
+.bio-vivacite.ok { background: #dcfce7; color: #166534; border-color: #86efac; }

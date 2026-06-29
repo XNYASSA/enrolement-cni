@@ -1,0 +1,23 @@
+.adu { min-height: 100vh; background: #f3f4f6; }
+.adu-entete {
+  background: #0f172a; color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+.adu-retour {
+  background: rgba(255,255,255,0.15); color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.adu-retour:hover { background: rgba(255,255,255,0.25); }
+.adu-contenu { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+.adu-contenu h1 { color: #0f172a; font-size: 26px; margin-bottom: 20px; }
+.adu-table {
+  width: 100%; border-collapse: collapse; background: #fff;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+.adu-table th {
+  text-align: left; padding: 14px 16px; background: #f1f5f9;
+  color: #475569; font-size: 13px;
+}
+.adu-table td { padding: 14px 16px; border-top: 1px solid #eef0f2; font-size: 14px; color: #1f2937; }

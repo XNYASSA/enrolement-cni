@@ -1,0 +1,93 @@
+.page-form {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #064e2b, #0a7d43);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+.carte-form {
+  background: #fff;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  color: #1a1a1a;
+}
+.carte-form h1 { font-size: 26px; margin-bottom: 4px; color: #064e2b; }
+.sous-titre { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+.ligne { display: flex; gap: 16px; }
+.ligne > label { flex: 1; }
+.carte-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 16px;
+  gap: 6px;
+}
+.carte-form input, .carte-form select {
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.carte-form input:focus, .carte-form select:focus {
+  outline: none;
+  border-color: #0a7d43;
+  box-shadow: 0 0 0 3px rgba(10,125,67,0.15);
+}
+.carte-form button {
+  width: 100%;
+  background: #0a7d43;
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.carte-form button:hover { background: #086636; }
+.carte-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+.alerte { padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; }
+.alerte.succes { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alerte.erreur { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ============================================================================
+   CHAMP TAILLE - Format amélioré (1m75)
+   ============================================================================ */
+
+.taille-input-groupe {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.taille-input-groupe input {
+  flex: 1;
+  border: none;
+  padding: 11px 12px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.taille-input-groupe input:focus {
+  outline: none;
+  border-color: #0a7d43;
+  box-shadow: 0 0 0 3px rgba(10, 125, 67, 0.15);
+}
+
+.taille-input-groupe input::placeholder {
+  color: #d1d5db;
+}
+@media (max-width: 560px) {
+  .ligne { flex-direction: column; gap: 0; }
+}

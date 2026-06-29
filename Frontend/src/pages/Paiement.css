@@ -1,0 +1,734 @@
+/* ============================================================================
+   PAIEMENT - Interface de paiement USSD simulée
+   ============================================================================ */
+
+.pay {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.pay-entete {
+  background: linear-gradient(135deg, #064e2b 0%, #0a7d43 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pay-entete strong {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.pay-retour {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.pay-retour:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.pay-zone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 16px;
+  flex: 1;
+}
+
+.pay-carte {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   MONTANT À PAYER
+   ============================================================================ */
+
+.pay-montant {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ecfdf3 0%, #d1fae5 100%);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 28px;
+  border: 1px solid #a7f3d0;
+}
+
+.pay-montant span {
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pay-montant b {
+  color: #064e2b;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* ============================================================================
+   SÉLECTION OPÉRATEUR
+   ============================================================================ */
+
+.pay-label {
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 16px;
+  font-size: 14px;
+  display: block;
+}
+
+.pay-operateurs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pay-op-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #fff;
+  position: relative;
+}
+
+.pay-op-btn input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.pay-op-btn input[type="radio"]:checked {
+  border-color: #0a7d43;
+  box-shadow: inset 0 0 0 4px #0a7d43;
+}
+
+.pay-op-btn:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.pay-op-btn.actif {
+  border-color: #0a7d43;
+  background: #f0fdf4;
+  box-shadow: 0 8px 16px rgba(10, 125, 67, 0.08);
+}
+
+.pay-op-contenu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.pay-op-logo-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.pay-op-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pay-op-nom {
+  font-weight: 700;
+  color: #111827;
+  font-size: 14px;
+}
+
+.pay-op-desc {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ============================================================================
+   SAISIE NUMÉRO
+   ============================================================================ */
+
+.pay-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pay-champ label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.pay-input-groupe {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f9fafb;
+}
+
+.pay-prefix {
+  padding: 12px 14px;
+  background: #f3f4f6;
+  border-right: 1px solid #d1d5db;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.pay-input-groupe input {
+  flex: 1;
+  padding: 12px 14px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+}
+
+.pay-input-groupe input::placeholder {
+  color: #d1d5db;
+}
+
+/* ============================================================================
+   BOUTON VALIDER
+   ============================================================================ */
+
+.pay-bouton {
+  width: 100%;
+  background: linear-gradient(135deg, #ffd23f 0%, #ffde59 100%);
+  color: #063b21;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 210, 63, 0.3);
+}
+
+.pay-bouton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 210, 63, 0.4);
+}
+
+.pay-bouton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pay-bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================================================
+   NOTE DE SÉCURITÉ
+   ============================================================================ */
+
+.pay-note {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+   MODAL USSD - ÉCRAN TÉLÉPHONE
+   ============================================================================ */
+
+.pay-ussd-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pay-phone {
+  width: 100%;
+  max-width: 320px;
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  border-radius: 32px;
+  padding: 12px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), inset 0 0 0 8px #1f2937;
+  position: relative;
+  overflow: hidden;
+}
+
+.pay-phone::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 24px;
+  background: #111827;
+  border-radius: 0 0 24px 24px;
+  z-index: 10;
+}
+
+.pay-phone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.pay-phone-icons {
+  display: flex;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.pay-phone-corps {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pay-ussd-message {
+  background: #f0fdf4;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #bbf7d0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.pay-ussd-message p {
+  margin: 0;
+}
+
+/* ============================================================================
+   SAISIE PIN
+   ============================================================================ */
+
+.pay-pin-input {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.pay-pin-input input {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+  color: #111827;
+}
+
+.pay-pin-input input:focus {
+  outline: none;
+  border-color: #0a7d43;
+  background: #f0fdf4;
+  box-shadow: 0 0 0 3px rgba(10, 125, 67, 0.1);
+}
+
+.pay-pin-input input.erreur {
+  border-color: #f87171;
+  background: #fee2e2;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.pay-pin-erreur {
+  color: #dc2626;
+  font-size: 12px;
+  text-align: center;
+  margin: -8px 0 0;
+}
+
+.pay-bouton-pin {
+  background: linear-gradient(135deg, #0a7d43 0%, #064e2b 100%);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+}
+
+.pay-bouton-pin:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(10, 125, 67, 0.3);
+}
+
+.pay-bouton-pin:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   CHARGEMENT USSD
+   ============================================================================ */
+
+.pay-ussd-chargement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 400px;
+  text-align: center;
+}
+
+.pay-ussd-titre {
+  color: #111827;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pay-ussd-desc {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ============================================================================
+   CHARGEMENT (Spinner)
+   ============================================================================ */
+
+.pay-chargement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 300px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #0a7d43;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================================
+   PAGE SUCCÈS
+   ============================================================================ */
+
+.pay-succes {
+  text-align: center;
+  padding: 20px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+.pay-succes-animation {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  position: relative;
+  animation: scaleIn 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmark::after {
+  content: '✓';
+  font-size: 44px;
+  color: #16a34a;
+  font-weight: 800;
+  animation: popIn 0.6s ease 0.2s both;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pay-succes h2 {
+  color: #064e2b;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.pay-succes-details {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+}
+
+.pay-succes-ligne {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.pay-succes-ligne:last-child {
+  border-bottom: none;
+}
+
+.pay-succes-ligne span {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.pay-succes-ligne b {
+  color: #111827;
+  font-weight: 700;
+}
+
+.pay-succes-msg {
+  color: #6b7280;
+  font-size: 13px;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ============================================================================
+   PAGE SUCCÈS (Après redirection)
+   ============================================================================ */
+
+.pay-ok {
+  text-align: center;
+  padding: 20px 0;
+  animation: slideInUp 0.5s ease;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pay-ok-icone {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dcfce7 0%, #a7f3d0 100%);
+  color: #16a34a;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  animation: scaleIn 0.5s ease;
+}
+
+.pay-ok h2 {
+  color: #064e2b;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.pay-ok-details {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.pay-ok-ligne {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.pay-ok-ligne:last-child {
+  border-bottom: none;
+}
+
+.pay-ok-ligne span {
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.pay-ok-ligne b {
+  color: #111827;
+  font-weight: 700;
+}
+
+.pay-bouton-ok {
+  background: linear-gradient(135deg, #0a7d43 0%, #064e2b 100%);
+  color: #fff;
+  margin-top: 24px;
+}
+
+.pay-bouton-ok:hover {
+  background: linear-gradient(135deg, #064e2b 0%, #052e1f 100%);
+}
+
+/* ============================================================================
+   ALERTE
+   ============================================================================ */
+
+.alerte {
+  padding: 14px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  animation: slideIn 0.3s ease;
+}
+
+.alerte.erreur {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 640px) {
+  .pay-carte {
+    padding: 24px;
+    margin: 0 16px;
+  }
+
+  .pay-entete {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .pay-montant b {
+    font-size: 28px;
+  }
+
+  .pay-operateurs {
+    gap: 10px;
+  }
+
+  .pay-op-btn {
+    padding: 12px;
+  }
+
+  .pay-op-logo-img {
+    width: 44px;
+    height: 44px;
+  }
+}
